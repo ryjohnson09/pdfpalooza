@@ -45,21 +45,23 @@ server <- function(input, output) {
         
         incProgress(0.3, detail = "Building...")
         
+        out_file <- filename()
+        on.exit(unlink(out_file), add = TRUE)
         if (input$type == "Document") {
           
           # Use Quarto's render function to create the PDF
           quarto_render(input = "quarto-doc.qmd", 
                         output_format = "typst",
-                        output_file = filename(),
+                        output_file = out_file,
                         execute_params = params)
         } else if (input$type == "Poster") {
           quarto_render(input = "quarto-poster.qmd", 
                         output_format = "poster-typst",
-                        output_file = filename(),
+                        output_file = out_file,
                         execute_params = params)
         }
         incProgress(1, detail = "Downloading report...")
-        file.copy(filename(), file)
+        file.copy(out_file, file)
       })
     }
   )
