@@ -39,7 +39,7 @@ country_names <- world$admin
 country_closest_match <- country_names[which.min(stringdist::stringdist(params$country_focus, country_names, method = "jaccard", q = 3))]
 
 # Filter data for a specific country (e.g., France)
-country_data <- subset(world, name == country_closest_match)
+country_data <- subset(world, admin == country_closest_match)
 
 # Plot the country map using ggplot2
 ggplot(data = world) +

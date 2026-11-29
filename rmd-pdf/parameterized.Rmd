@@ -45,7 +45,7 @@ country_names <- world$admin
 country_closest_match <- country_names[which.min(stringdist::stringdist(params$country_focus, country_names, method = "jaccard", q = 3))]
 
 # Filter data for a specific country (e.g., France)
-country_data <- subset(world, name == country_closest_match)
+country_data <- subset(world, admin == country_closest_match)
 
 # Plot the country map using ggplot2
 ggplot(data = world) +
@@ -109,7 +109,7 @@ The life expectancy data from the Gapminder dataset reveals the average number o
 
 In @ref(fig:fig-life-expectancy), we can view the life expectancy of `r params$country_focus` compared to every other country in the gapminder dataset.
 
-```{r fig-life-exectancy, fig.cap="Life expectancy plot. Focus country is shown in orange. Every other country is shown in grey."}
+```{r fig-life-expectancy, fig.cap="Life expectancy plot. Focus country is shown in orange. Every other country is shown in grey."}
 
 ggplot(gapminder_filt, aes(x = year, y = lifeExp, group = country)) +
       geom_line(aes(color = ifelse(country == params$country_focus, params$country_focus, "Other")),
